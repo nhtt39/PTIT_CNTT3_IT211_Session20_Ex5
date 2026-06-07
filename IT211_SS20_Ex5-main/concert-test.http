@@ -1,0 +1,55 @@
+### Login fan1
+POST http://localhost:8080/api/concert/auth/login
+Content-Type: application/json
+
+{
+  "email": "fan1@gmail.com",
+  "password": "123456"
+}
+
+### Get available tickets
+GET http://localhost:8080/api/concert/tickets/available
+
+### Checkout booking - QR service success
+POST http://localhost:8080/api/concert/bookings/checkout
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+{
+  "items": [
+    {
+      "ticketCategoryId": 1,
+      "quantity": 2
+    },
+    {
+      "ticketCategoryId": 2,
+      "quantity": 1
+    }
+  ]
+}
+
+### Refresh token
+POST http://localhost:8080/api/concert/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "YOUR_REFRESH_TOKEN"
+}
+
+### Logout
+POST http://localhost:8080/api/concert/auth/logout
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### Use old access token after logout - should return 401
+POST http://localhost:8080/api/concert/bookings/checkout
+Content-Type: application/json
+Authorization: Bearer YOUR_OLD_ACCESS_TOKEN
+
+{
+  "items": [
+    {
+      "ticketCategoryId": 4,
+      "quantity": 1
+    }
+  ]
+}
